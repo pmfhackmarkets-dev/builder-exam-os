@@ -131,7 +131,7 @@ select{background:var(--panel);color:var(--txt);border:1px solid var(--line);bor
 </head>
 <body>
 <header><svg width="26" height="26" viewBox="0 0 180 180" style="flex:0 0 auto;align-self:center;border-radius:7px"><rect width="180" height="180" rx="40" fill="#6c5ce7"/><path d="M45 102 C45 74 65 54 90 54 C115 54 135 74 135 102 Z" fill="#f5a623"/><rect x="82" y="46" width="16" height="34" rx="8" fill="#f5a623"/><rect x="32" y="102" width="116" height="14" rx="7" fill="#f5a623"/><path d="M62 138 L82 156 L120 122" fill="none" stroke="#2fd282" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 id="appTitle">BuildPass</h1><span class="sub" id="bankMeta"></span>
-  <div class="trk" id="trk"><button data-t="builder">🏗 Builder</button><button data-t="law">⚖️ Law</button><button data-t="thinking">🧠 Thinking</button><button data-t="social">🤝 Social</button></div></header>
+  <div class="trk" id="trk"><button data-t="builder">🏗 Builder</button><button data-t="law">⚖️ Law</button><button data-t="pa">📋 Adjuster</button><button data-t="thinking">🧠 Thinking</button><button data-t="social">🤝 Social</button></div></header>
 <main id="main"></main>
 <nav>
   <button data-v="plan" class="on"><span class="ic">📅</span>Plan</button>
@@ -165,6 +165,10 @@ const TRACKS = {
     data:()=>(BANK.tracks&&BANK.tracks.law)||EMPTY, sections:[['all','Rules + Apply'],['rule','Rules & cites'],['apply','Apply it']], secLabel:{rule:'Rule',apply:'Apply'},
     cram:'🔥 Cram: the numbers', pass:80, passWord:'mastery line 80% (no official exam)', sims:[25,50,100], simNote:'No official exam for this track. 80% is the mastery line; every card cites its statute or case.',
     quizLine:'mastery line 80%', exams:'20 questions'},
+  pa:{title:'BuildPass · Adjuster', artist:'BuildPass Adjuster', store:'mipa1', mp3:'pa_',
+    data:()=>(BANK.tracks&&BANK.tracks.pa)||EMPTY, sections:[['all','Rules + Apply'],['rule','Rules & forms'],['apply','Apply it']], secLabel:{rule:'Rule',apply:'Apply'},
+    cram:'🔥 Cram: exam facts', pass:71, passWord:'exam pass line 71%', sims:[25,50,100], simNote:'Flashcards you grade yourself. For the real format use the full practice exam above.',
+    quizLine:'need 71%', exams:'20 questions'},
   thinking:{title:'BuildPass · Thinking', artist:'BuildPass Thinking', store:'mithink1', mp3:'think_',
     data:()=>(BANK.tracks&&BANK.tracks.thinking)||EMPTY, sections:[['all','Concept + Drill'],['concept','Concepts'],['drill','Drills']], secLabel:{concept:'Concept',drill:'Drill'},
     cram:'🔥 Cram: the rules', pass:80, passWord:'mastery line 80% (not an LSAT score)', sims:[25,50,100], simNote:'No official exam for this track. 80% is the mastery line; it is not an LSAT score prediction.',
@@ -208,7 +212,7 @@ function switchTrack(id){
   if(window.speechSynthesis) speechSynthesis.cancel();
   AP.track=null; AP.quiz=null; AP.cues=null; AP.mp3ok=null;
   trackId=id; T=TRACKS[id]; B=T.data(); localStorage.setItem('examos_track',id);
-  loadStore(); fDomain='all'; fSection='all'; cur=null; flipped=false; qz=null; mz=null;
+  loadStore(); fDomain='all'; fSection='all'; cur=null; flipped=false; qz=null; mz=null; pxOpen=false; clearInterval(pxTimer);
   rdOpen=null; window.onscroll=null;
   if(view==='plan' && id!=='builder') view='audio';
   if(T.readOnly && view!=='read') view='read';
@@ -223,7 +227,9 @@ const fmt = t => isFinite(t) ? `${Math.floor(t/60)}:${String(Math.floor(t%60)).p
 let fDomain='all', fSection='all';
 const pool = () => B.cards.filter(c => (fDomain==='all'||(fDomain==='cram'?c.cram:c.domain===fDomain)) && (fSection==='all'||c.section===fSection));
 const hasCram = () => B.cards.some(c=>c.cram);
-const mcqPool = () => Object.entries(B.mcq||{}).filter(([d])=>fDomain==='all'||fDomain==='cram'||d===fDomain).flatMap(([d,qs])=>qs.map(q=>({...q,domain:d})));
+/* 99_practice-exam is a fixed, officially weighted test. It is kept out of the lightning pool so its questions stay unseen. */
+const PEX='99_practice-exam';
+const mcqPool = () => Object.entries(B.mcq||{}).filter(([d])=>d!==PEX).filter(([d])=>fDomain==='all'||fDomain==='cram'||d===fDomain).flatMap(([d,qs])=>qs.map(q=>({...q,domain:d})));
 function weightedPick(cards){
   const w = cards.map(c => Math.max(1, 6 - scoreOf(c.id)));
   let r = Math.random()*w.reduce((a,b)=>a+b,0);
@@ -379,7 +385,7 @@ function renderAudio(){
       ${lec.map(t=>{const sc=(store.chq||{})[domainOf(t)];return `<div class="list-item ${AP.track&&AP.track.id===t.id?'playing':''}" data-tr="${t.id}"><div><div class="t">${esc(t.title)}</div><div class="d">~${Math.round((t.words||1500)/150)} min${store.pos[t.id]>5?' · resumes '+fmt(store.pos[t.id]):''}</div></div>${sc?`<span class="badge ${sc.pct>=80?'pass':'fail'}">${sc.pct}%</span>`:''}${quizFor(t)?`<button class="chip" data-qz="${t.id}">quiz</button>`:''}<span class="play-ic">${AP.track&&AP.track.id===t.id&&playing?'⏸':'▶'}</span></div>`}).join('')}
     </div>
     ${exm.length?`<div class="panel"><h3>📝 Audio exams — hands-free</h3><div class="hint">Reads a question + four choices → pause to answer out loud → gives the answer and why.</div>
-      ${exm.map(t=>`<div class="list-item ${AP.track&&AP.track.id===t.id?'playing':''}" data-tr="${t.id}"><div><div class="t">${esc(t.title)}</div><div class="d">${store.pos[t.id]>5?'resumes '+fmt(store.pos[t.id]):T.exams}</div></div><span class="play-ic">${AP.track&&AP.track.id===t.id&&playing?'⏸':'▶'}</span></div>`).join('')}
+      ${exm.map(t=>`<div class="list-item ${AP.track&&AP.track.id===t.id?'playing':''}" data-tr="${t.id}"><div><div class="t">${esc(t.title)}</div><div class="d">${store.pos[t.id]>5?'resumes '+fmt(store.pos[t.id]):(t.id===PEX+'_exam'?'100 questions · take it in the Quiz tab first':T.exams)}</div></div><span class="play-ic">${AP.track&&AP.track.id===t.id&&playing?'⏸':'▶'}</span></div>`).join('')}
     </div>`:''}
     <div class="panel"><h3>🔁 Hands-free drills</h3><div class="hint">Question → pause to answer out loud → answer. One track per domain.</div>
       ${drl.map(t=>`<div class="list-item ${AP.track&&AP.track.id===t.id?'playing':''}" data-tr="${t.id}"><div><div class="t">${esc(t.title)}</div><div class="d">${store.pos[t.id]>5?'resumes '+fmt(store.pos[t.id]):'from the top'}</div></div><span class="play-ic">${AP.track&&AP.track.id===t.id&&playing?'⏸':'▶'}</span></div>`).join('')}
@@ -507,13 +513,77 @@ function startMC(n){
   mz={qs:[...p].sort(()=>Math.random()-.5).slice(0,Math.min(n,p.length)),i:0,right:0,picked:null,start:Date.now()};
   renderMC();
 }
+/* ---- fixed practice exam: timed, no feedback until the end, score by area, progress saved ---- */
+let pxOpen=false, pxTimer=null;
+const PEX_SECS=2*60*60;
+const pxQs = () => (B.mcq||{})[PEX]||null;
+const pxLeft = x => Math.max(0,PEX_SECS-Math.floor((Date.now()-x.t0)/1000));
+const pxClock = s => `${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function pxStart(){
+  store.pex={order:pxQs().map((_,i)=>i).sort(()=>Math.random()-.5),ans:{},flag:{},i:0,t0:Date.now()};
+  save(); pxOpen=true; renderPex();
+}
+function pxFinish(){
+  const x=store.pex, qs=pxQs(), area={}; let right=0; const missed=[];
+  qs.forEach((q,k)=>{ const a=area[q.area]=area[q.area]||{r:0,n:0}; a.n++;
+    if(x.ans[k]===q.correct){a.r++;right++;} else missed.push({k,p:x.ans[k]??null}); });
+  store.pexDone=store.pexDone||[];
+  store.pexDone.push({pct:Math.round(100*right/qs.length),right,n:qs.length,area,missed,t:Date.now(),secs:Math.min(PEX_SECS,Math.floor((Date.now()-x.t0)/1000))});
+  store.pex=null; save(); pxOpen='result'; renderPex();
+}
+function renderPex(){
+  clearInterval(pxTimer);
+  const m=$('#main'), qs=pxQs(), L=['A','B','C','D']; m.innerHTML='';
+  if(pxOpen==='result'){
+    const r=store.pexDone[store.pexDone.length-1];
+    m.append(el(`<div>
+      <div class="panel" style="text-align:center;margin-top:24px"><div class="hint">PRACTICE EXAM · ${Math.round(r.secs/60)} min</div>
+        <div class="big-num ${r.pct>=T.pass?'pass':'fail'}">${r.right}/${r.n}</div><div class="hint">71 correct passes</div></div>
+      <div class="panel"><h3>By area, weakest first</h3>
+        ${Object.entries(r.area).sort((a,b)=>a[1].r/a[1].n-b[1].r/b[1].n).map(([a,v])=>`<div class="list-item"><span class="t">${esc(a)}</span><span class="d ${v.r/v.n>=.71?'pass':'fail'}">${v.r}/${v.n}</span></div>`).join('')}</div>
+      <div class="panel"><h3>Missed (${r.missed.length})</h3>
+        ${r.missed.map(z=>{const q=qs[z.k];return q?`<div style="padding:12px 0;border-top:1px solid var(--line,#8883)"><div style="font-weight:600;line-height:1.45">${esc(q.q)}</div>
+          <div class="fail" style="margin-top:6px">You: ${z.p==null?'no answer':L[z.p]+'. '+esc(q.opts[z.p])}</div><div class="pass">Right: ${L[q.correct]}. ${esc(q.opts[q.correct])}</div><div class="qwhy">${esc(q.why||'')}</div></div>`:'';}).join('')||'<div class="hint">none</div>'}</div>
+      <div class="row"><button class="btn pri" id="pxD">Done</button></div></div>`));
+    $('#pxD').onclick=()=>{pxOpen=false;viewQuiz();}; window.scrollTo(0,0);
+    return;
+  }
+  const x=store.pex; if(!pxLeft(x)) return pxFinish();
+  const k=x.order[x.i], q=qs[k], answered=Object.keys(x.ans).length;
+  const todo=x.order.map((v,i)=>i).filter(i=>x.ans[x.order[i]]==null||x.flag[x.order[i]]);
+  m.append(el(`<div>
+    <div class="meta-line"><span>Q ${x.i+1}/${qs.length} · ${answered} answered</span><span id="pxT">${pxClock(pxLeft(x))} left</span></div>
+    <div class="panel"><div style="font-size:16px;font-weight:600;line-height:1.45">${esc(q.q)}</div>
+      <div>${q.opts.map((o,i)=>`<button class="qopt" data-o="${i}" aria-pressed="${x.ans[k]===i}" style="${x.ans[k]===i?'outline:2px solid currentColor;outline-offset:-2px':''}">${L[i]}. ${esc(o)}</button>`).join('')}</div></div>
+    <div class="row"><button class="btn" id="pxB" ${x.i?'':'disabled'}>Back</button><button class="btn" id="pxF">${x.flag[k]?'Flagged':'Flag'}</button><button class="btn pri" id="pxN" ${x.i<qs.length-1?'':'disabled'}>Next</button></div>
+    <div class="row"><button class="btn" id="pxJ" ${todo.length?'':'disabled'}>Next open or flagged (${todo.length})</button></div>
+    <div class="row"><button class="btn" id="pxS">Pause screen</button><button class="btn" id="pxE">Finish and score</button></div>
+    <div class="hint">Answers show at the end. The clock keeps running if you leave. Your place is saved.</div></div>`));
+  const go=i=>{x.i=i;save();renderPex();};
+  m.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{x.ans[k]=+b.dataset.o;save();renderPex();});
+  $('#pxB').onclick=()=>go(x.i-1); $('#pxN').onclick=()=>go(x.i+1);
+  $('#pxF').onclick=()=>{x.flag[k]=!x.flag[k];save();renderPex();};
+  $('#pxJ').onclick=()=>go(todo.find(i=>i>x.i)??todo[0]);
+  $('#pxS').onclick=()=>{clearInterval(pxTimer);pxOpen=false;viewQuiz();};
+  $('#pxE').onclick=()=>{const left=qs.length-answered; if(confirm(left?`${left} not answered. Score it anyway?`:'Score the exam now?')) pxFinish();};
+  pxTimer=setInterval(()=>{const t=$('#pxT'); if(!t||!store.pex){clearInterval(pxTimer);return;} const s=pxLeft(store.pex); if(!s) return pxFinish(); t.textContent=pxClock(s)+' left';},1000);
+}
 function viewQuiz(){
+  if(pxOpen&&pxQs()&&(store.pex||pxOpen==='result')) return renderPex();
   if(mz) return renderMC();
   if(qz&&!qz.finished) return renderQuizQ();
   const m=$('#main'); m.innerHTML=chipsHTML();
   if(!B.cards.length){ m.append(el('<div class="empty">This track has no content yet.</div>')); bindChips(m,viewQuiz); return; }
   const last=store.quiz.slice(-5).reverse();
   const lastMC=(store.mcq||[]).slice(-3).reverse();
+  if(pxQs()){
+    const dn=(store.pexDone||[]).slice(-3).reverse();
+    m.append(el(`<div class="panel"><h3>📝 Full practice exam</h3>
+      <div class="opt-row">${pxQs().length} questions, 2 hours, weighted like the real test. Answers and your weak areas show at the end.${dn.length?' Past scores: '+dn.map(r=>r.right+'/'+r.n).join(' · '):''}</div>
+      <div class="row"><button class="btn pri" id="pxGo">${store.pex?'Resume exam':'Start exam'}</button>${dn.length?'<button class="btn" id="pxR">Last result</button>':''}</div></div>`));
+    $('#pxGo').onclick=()=>{ if(store.pex){pxOpen=true;renderPex();} else pxStart(); };
+    if(dn.length) $('#pxR').onclick=()=>{pxOpen='result';renderPex();};
+  }
   if(Object.keys(B.mcq||{}).length){
     m.append(el(`<div class="panel"><h3>⚡ Lightning exam — tap to answer</h3>
       <div class="row"><button class="btn pri" id="mc10">10 Q · ~3 min</button><button class="btn" id="mc25">25 Q</button><button class="btn" id="mc50">50 Q</button></div>
