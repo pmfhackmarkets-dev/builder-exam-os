@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BuildPass · Cheat Sheet</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root{
+  --bg:#f6f6fb; --panel:#ffffff; --panel2:#f1eeff; --line:#e7e4f6;
+  --txt:#1c1b2e; --dim:#71708c; --accent:#6c5ce7; --accent2:#00c2a8;
+  --green:#12c17a; --red:#ff4d6d; --amber:#ffa800;
+  --radius:20px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(28,22,70,.05), 0 8px 20px rgba(28,22,70,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:60px}
+header{position:sticky;top:0;z-index:40;padding:calc(14px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(180deg,#efe9ff,var(--bg) 85%);border-bottom:1px solid var(--line)}
+header a.back{color:var(--accent);text-decoration:none;font-weight:800;font-size:14px;white-space:nowrap}
+header h1{font-size:19px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,var(--accent),#9b6cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .sub{width:100%;color:var(--dim);font-size:12px;font-weight:600}
+.jump{position:sticky;top:56px;z-index:39;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.jump a{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);color:var(--txt);text-decoration:none;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+main{padding:14px 14px 40px;max-width:900px;margin:0 auto}
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px;scroll-margin-top:110px}
+section h2{font-size:17px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+section h2 .wt{margin-left:auto;font-size:11px;font-weight:800;color:var(--accent);background:var(--panel2);padding:3px 9px;border-radius:999px;white-space:nowrap}
+section .note{color:var(--dim);font-size:12.5px;margin:2px 0 12px}
+h3{font-size:13px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.03em;margin:16px 0 8px}
+h3:first-of-type{margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:4px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.02em;font-weight:800}
+tr:last-child td{border-bottom:none}
+td b, .v{color:var(--accent);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel2);border-radius:var(--radius-sm);padding:10px 12px}
+.card .k{font-size:11px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.card .n{font-size:15px;font-weight:900;margin-top:2px}
+svg{width:100%;height:auto;display:block;margin:6px auto}
+.trap{background:#fff3f3;border:1px solid #ffd3da;border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;margin-top:10px}
+.trap b{color:var(--red)}
+.ok{background:#eafbf4;border:1px solid #bdeedc;border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;margin-top:10px}
+.ok b{color:var(--green)}
+.formula{background:var(--panel2);border-radius:var(--radius-sm);padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;margin:6px 0}
+.worked{font-size:13px;color:var(--dim);margin:4px 0 10px;padding-left:10px;border-left:3px solid var(--line)}
+footer{max-width:900px;margin:0 auto;padding:0 14px;color:var(--dim);font-size:11.5px;text-align:center}
+.src{font-size:10.5px;color:var(--dim);margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; App</a>
+  <h1>BuildPass Cheat Sheet</h1>
+  <span class="sub">2015 Michigan Residential Code + MCL 339 Art 24 &middot; verified against up.codes / legislature.mi.gov, 2026-08-17 &middot; study aid, not a substitute for the code book</span>
+</header>
+<div class="jump">
+  <a href="#framing">Framing</a>
+  <a href="#windows">Windows &amp; Doors</a>
+  <a href="#roof">Roof &amp; Shingles</a>
+  <a href="#masonry">Masonry &amp; Chimney</a>
+  <a href="#foundation">Foundation &amp; Concrete</a>
+  <a href="#insulation">Insulation</a>
+  <a href="#specialties">Specialties</a>
+  <a href="#math">Conversions &amp; Math</a>
+  <a href="#permits">Permits &amp; Trades</a>
+  <a href="#traps">MI vs IRC Traps</a>
+</div>
+<main>
+
+<section id="framing">
+<h2>🪵 Framing — walls, floors, roof <span class="wt">Carpentry: 16/110 Trade</span></h2>
+<div class="note">Biggest single Trade category. Every Michigan number here beats the IRC default on the exam.</div>
+
+<svg viewBox="0 0 640 260" aria-label="Wall and roof framing cross-section">
+  <!-- ground -->
+  <rect x="0" y="230" width="640" height="30" fill="#e7e4f6"/>
+  <!-- foundation wall -->
+  <rect x="60" y="150" width="30" height="80" fill="#cfcae8"/>
+  <!-- sill plate -->
+  <rect x="55" y="144" width="40" height="8" fill="#9b6cff"/>
+  <text x="100" y="150" font-size="11" fill="#71708c">sill plate</text>
+  <!-- stud wall -->
+  <rect x="90" y="60" width="10" height="90" fill="#6c5ce7"/>
+  <rect x="90" y="52" width="10" height="8" fill="#00c2a8"/>
+  <text x="105" y="60" font-size="11" fill="#71708c">double top plate</text>
+  <text x="105" y="110" font-size="11" fill="#71708c">stud 16-24" o.c.</text>
+  <!-- header / floor joist -->
+  <rect x="60" y="140" width="40" height="10" fill="#ffa800"/>
+  <text x="105" y="140" font-size="11" fill="#71708c">floor joist — 1-1/2" brg wood / 3" masonry</text>
+  <!-- rafter -->
+  <line x1="100" y1="52" x2="300" y2="20" stroke="#6c5ce7" stroke-width="8" stroke-linecap="round"/>
+  <line x1="300" y1="20" x2="500" y2="52" stroke="#6c5ce7" stroke-width="8" stroke-linecap="round"/>
+  <!-- ridge -->
+  <rect x="294" y="12" width="12" height="16" fill="#ff4d6d"/>
+  <text x="310" y="22" font-size="11" fill="#71708c">ridge board ≥1" nom.</text>
+  <!-- collar tie -->
+  <line x1="230" y1="36" x2="370" y2="36" stroke="#00c2a8" stroke-width="5"/>
+  <text x="375" y="40" font-size="11" fill="#71708c">collar tie — upper 1/3, wind uplift</text>
+  <!-- ceiling joist / rafter tie -->
+  <line x1="100" y1="60" x2="500" y2="60" stroke="#ffa800" stroke-width="6"/>
+  <text x="505" y="64" font-size="11" fill="#71708c">ceiling joist / rafter tie — resists thrust</text>
+  <text x="105" y="235" font-size="11" fill="#71708c">anchor bolt 1/2" dia, 6' o.c., 7" embed</text>
+  <line x1="75" y1="225" x2="75" y2="150" stroke="#ff4d6d" stroke-width="3" stroke-dasharray="3,3"/>
+</svg>
+
+<h3>Wall studs (R602.3)</h3>
+<table>
+<tr><th>Load above</th><th>2x4 spacing</th><th>Note</th></tr>
+<tr><td>Roof-ceiling only</td><td class="v">24" o.c.</td><td>wall height ≤10 ft (Table R602.3(5))</td></tr>
+<tr><td>1 floor + roof</td><td class="v">16" o.c.</td><td>2x4</td></tr>
+<tr><td>2 floors + roof</td><td class="v">2x6 @ 16" o.c.</td><td>2x4 not permitted prescriptively</td></tr>
+<tr><td>Nonbearing 2x4</td><td class="v">24" o.c.</td><td>wall height ≤14 ft (Table R602.3(5))</td></tr>
+</table>
+
+<h3>Notching &amp; boring</h3>
+<div class="grid2">
+<div class="card"><div class="k">Joist/rafter notch</div><div class="n">D/6 mid-span · D/4 at end</div></div>
+<div class="card"><div class="k">Joist/rafter bored hole</div><div class="n">D/3, 2" from edges/notches</div></div>
+<div class="card"><div class="k">Bearing stud notch / bore</div><div class="n">25% / 40%</div></div>
+<div class="card"><div class="k">Nonbearing stud notch / bore</div><div class="n">40% / 60%</div></div>
+</div>
+<div class="note">Engineered lumber (I-joist, LVL, glulam, trusses): <b>no field cuts/notches</b> except manufacturer-permitted web knockouts, ever.</div>
+
+<h3>Bridging, headers &amp; ridge</h3>
+<table>
+<tr><td>Bridging trigger</td><td class="v">joists &gt; nominal 2x12, every ≤8 ft</td></tr>
+<tr><td>Floor opening header doubling</td><td class="v">header span &gt;4 ft</td></tr>
+<tr><td>Hanger required</td><td class="v">header span &gt;6 ft</td></tr>
+<tr><td>Ridge board / valley-hip rafter</td><td class="v">1" nominal / 2" nominal</td></tr>
+<tr><td>Roof pitch &lt;3:12</td><td class="v">ridge must be a designed beam</td></tr>
+<tr><td>Braced wall panel from line end / between panels</td><td class="v">≤10 ft / ≤20 ft</td></tr>
+</table>
+
+<h3>Stairs — Michigan amendment (R 408.30519)</h3>
+<svg viewBox="0 0 400 140" aria-label="Stair rise and run diagram">
+  <polyline points="20,120 20,100 80,100 80,80 140,80 140,60 200,60 200,40 260,40" fill="none" stroke="#6c5ce7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20" y1="100" x2="20" y2="120" stroke="#ff4d6d" stroke-width="3"/>
+  <text x="26" y="112" font-size="11" fill="#71708c">riser ≤8-1/4"</text>
+  <line x1="20" y1="100" x2="80" y2="100" stroke="#00c2a8" stroke-width="3"/>
+  <text x="26" y="96" font-size="11" fill="#71708c">tread ≥9"</text>
+  <text x="270" y="44" font-size="11" fill="#71708c">variance ≤3/8" between any two risers/treads</text>
+</svg>
+<table>
+<tr><td>Min tread / max riser</td><td class="v">9" / 8-1/4"</td><td>IRC default 10"/7-3/4" is the trap</td></tr>
+<tr><td>Width above handrail</td><td class="v">36"</td><td>31-1/2" clear w/ 1 rail, 27" w/ 2</td></tr>
+<tr><td>Headroom</td><td class="v">6'-8"</td><td></td></tr>
+<tr><td>Handrail trigger / height</td><td class="v">4+ risers / 34"–38"</td><td>grip 1-1/4"–2" dia</td></tr>
+<tr><td>Guard trigger / height / sphere</td><td class="v">&gt;30" drop / ≥36" / 4"</td><td>200 lb load</td></tr>
+</table>
+
+<h3>Decks</h3>
+<table>
+<tr><td>Ledger</td><td class="v">2x8 PT No.2, 1/2" HDG lag/bolt</td></tr>
+<tr><td>Lateral hold-downs</td><td class="v">≥2 locations, 1,500 lb each</td></tr>
+<tr><td>Footing depth</td><td class="v">42" (same as house)</td></tr>
+</table>
+<div class="trap"><b>Trap:</b> the deck post-height table (4x4=8ft/6x6=14ft) and the L/4 cantilever rule are <b>2021 IRC/DCA 6</b> — NOT in the 2015 MRC this exam uses.</div>
+<div class="src">Source: corpus 07_carpentry-framing.md — verified against up.codes MI 2015 MRC &amp; R 408.30519, 2026-08-17.</div>
+</section>
+
+<section id="windows">
+<h2>🪟 Windows, Doors &amp; Skylights <span class="wt">~5 of 110 Trade</span></h2>
+
+<svg viewBox="0 0 420 220" aria-label="Window anatomy">
+  <rect x="100" y="30" width="220" height="150" fill="#f1eeff" stroke="#6c5ce7" stroke-width="4"/>
+  <line x1="210" y1="30" x2="210" y2="180" stroke="#6c5ce7" stroke-width="4"/>
+  <line x1="100" y1="105" x2="320" y2="105" stroke="#6c5ce7" stroke-width="4"/>
+  <rect x="90" y="18" width="240" height="14" fill="#ffa800"/>
+  <text x="335" y="28" font-size="11" fill="#71708c">head / casing</text>
+  <rect x="80" y="30" width="18" height="150" fill="#9b6cff"/>
+  <text x="5" y="110" font-size="11" fill="#71708c">jamb</text>
+  <rect x="90" y="180" width="240" height="14" fill="#ffa800"/>
+  <text x="335" y="190" font-size="11" fill="#71708c">sill</text>
+  <rect x="90" y="196" width="240" height="10" fill="#00c2a8"/>
+  <text x="335" y="204" font-size="11" fill="#71708c">apron</text>
+</svg>
+
+<h3>Schedule codes</h3>
+<div class="formula">Window "3050" = 3'-0" wide &times; 5'-0" high &nbsp;&middot;&nbsp; Door "2868" = 2'-8" &times; 6'-8"</div>
+<div class="note">First pair = width (ft-in), second pair = height. The <b>schedule</b> governs size, never the plan symbol.</div>
+
+<h3>Egress (R310) — memorize cold</h3>
+<table>
+<tr><td>Net clear opening</td><td class="v">5.7 sq ft</td><td>5.0 sq ft grade-floor</td></tr>
+<tr><td>Min height / width</td><td class="v">24" / 20"</td><td>20×24 = 3.33 sf — NOT 5.7, trap</td></tr>
+<tr><td>Max sill height</td><td class="v">44"</td><td></td></tr>
+<tr><td>Window well</td><td class="v">9 sf, 36" projection</td><td>ladder/steps required &gt;44" deep</td></tr>
+</table>
+
+<h3>Safety glazing (R308.4) — tempered/laminated required</h3>
+<table>
+<tr><td>All doors</td><td class="v">always</td><td>unless opening can't pass a 3" sphere</td></tr>
+<tr><td>Within 24" arc of a door</td><td class="v">&amp; bottom &lt;60" up</td><td></td></tr>
+<tr><td>Large pane (&gt;9 sf)</td><td class="v">bottom &lt;18", top &gt;36", within 36" of walk surface</td><td>all four conditions</td></tr>
+<tr><td>Wet locations (tub/shower)</td><td class="v">bottom &lt;60" above drain, within 60" horiz.</td><td></td></tr>
+<tr><td>Near stairs</td><td class="v">within 36" horiz. &amp; &lt;60" above tread</td><td></td></tr>
+</table>
+
+<h3>Window fall protection &amp; performance</h3>
+<table>
+<tr><td>Fall-protection trigger</td><td class="v">sill &lt;24" in, &gt;72" out → 4" sphere / ASTM F2090 device</td></tr>
+<tr><td>Window / skylight U-factor max</td><td class="v">0.32 / 0.55</td></tr>
+<tr><td>SHGC in Michigan</td><td class="v">not required (NR)</td></tr>
+<tr><td>Egress door clear size</td><td class="v">32" w &times; 78" h</td></tr>
+<tr><td>Garage-to-house door</td><td class="v">1-3/8" solid or 20-min fire rated, self-closing</td></tr>
+</table>
+<div class="src">Source: corpus 09_envelope-interior.md — verified, 2026-08-17.</div>
+</section>
+
+<section id="roof">
+<h2>🏠 Roof &amp; Shingles <span class="wt">Roofing 7 + Ventilation ~2 of 110</span></h2>
+
+<svg viewBox="0 0 500 180" aria-label="Shingle roof layer diagram">
+  <polygon points="40,160 250,30 460,160" fill="none" stroke="#6c5ce7" stroke-width="3"/>
+  <text x="250" y="22" font-size="11" fill="#71708c" text-anchor="middle">ridge</text>
+  <rect x="55" y="140" width="60" height="8" fill="#ffa800"/>
+  <text x="120" y="148" font-size="11" fill="#71708c">ice barrier — 24" inside wall line</text>
+  <rect x="55" y="130" width="90" height="6" fill="#00c2a8"/>
+  <text x="150" y="137" font-size="11" fill="#71708c">underlayment (shingle-fashion laps)</text>
+  <line x1="40" y1="160" x2="60" y2="158" stroke="#ff4d6d" stroke-width="4"/>
+  <text x="5" y="172" font-size="11" fill="#71708c">drip edge: over felt at eave, under felt at rake</text>
+</svg>
+
+<h3>Minimum slope by covering</h3>
+<table>
+<tr><th>Covering</th><th>Min slope</th></tr>
+<tr><td>Asphalt shingles</td><td class="v">2:12 (double underlayment &lt;4:12)</td></tr>
+<tr><td>Wood shingles / shakes</td><td class="v">3:12</td></tr>
+<tr><td>Clay/concrete tile</td><td class="v">2-1/2:12</td></tr>
+<tr><td>Standing seam metal</td><td class="v">1/4:12</td></tr>
+<tr><td>Metal, lapped w/ sealant</td><td class="v">1/2:12</td></tr>
+<tr><td>Metal, lapped no sealant</td><td class="v">3:12</td></tr>
+<tr><td>Roll roofing / EPDM / built-up</td><td class="v">1:12 / 1/4:12 / 1/4:12</td></tr>
+</table>
+
+<h3>Asphalt shingle numbers (R905.2)</h3>
+<table>
+<tr><td>Fasteners</td><td class="v">12-gage, 3/8" head, ≥3/4" sheathing penetration, 4 per strip</td></tr>
+<tr><td>Ice barrier</td><td class="v">24" inside exterior wall line (36" along slope if ≥8:12)</td></tr>
+<tr><td>Drip edge</td><td class="v">≥1/4" below sheathing, 2" onto deck, 2" laps</td></tr>
+<tr><td>Step flashing</td><td class="v">4" × 4" min</td></tr>
+<tr><td>Open valley metal</td><td class="v">≥24" wide</td></tr>
+<tr><td>Reroof tear-off</td><td class="v">required at 2 existing layers</td></tr>
+</table>
+
+<h3>Attic ventilation (R806)</h3>
+<table>
+<tr><td>Base ratio</td><td class="v">1/150 of attic floor area</td></tr>
+<tr><td>Reduced ratio</td><td class="v">1/300 if EITHER: vapor retarder (Zones 6-7-8 only) OR 40–50% of vents in upper 3 ft of ridge</td></tr>
+<tr><td>Baffle airspace</td><td class="v">1" min, insulation to sheathing</td></tr>
+</table>
+<div class="trap"><b>Trap:</b> Zone 5A (southern Lower Peninsula) does <b>not</b> qualify for the vapor-retarder path — use the balanced high/low vent path instead.</div>
+<div class="src">Source: corpus 08_masonry-roofing-siding.md + 09_envelope-interior.md — verified, 2026-08-17.</div>
+</section>
+
+<section id="masonry">
+<h2>🧱 Masonry, Siding &amp; Chimney <span class="wt">Masonry 9 + Siding 3 of 110</span></h2>
+
+<h3>Mortar (ASTM C270) — mnemonic: Ma-So-N-wOrK</h3>
+<table>
+<tr><th>Type</th><th>Min psi</th><th>Use</th></tr>
+<tr><td><b>M</b></td><td>2,500</td><td>below grade, foundations, retaining walls</td></tr>
+<tr><td><b>S</b></td><td>1,800</td><td>structural, at/above grade</td></tr>
+<tr><td><b>N</b></td><td>750</td><td>general purpose, brick veneer (the default)</td></tr>
+<tr><td><b>O</b></td><td>350</td><td>interior non-load-bearing, repointing</td></tr>
+</table>
+
+<h3>Brick veneer (R703.8)</h3>
+<table>
+<tr><td>Air space</td><td class="v">1" min – 4-1/2" max</td></tr>
+<tr><td>Ties</td><td class="v">32" o.c. horizontal, 24" o.c. vertical, 2.67 sf each</td></tr>
+<tr><td>Weepholes</td><td class="v">33" o.c. max, 3/16" min dia, above flashing</td></tr>
+<tr><td>Lintel bearing</td><td class="v">4" each end</td></tr>
+<tr><td>Movement joint</td><td class="v">brick EXPANDS (expansion jt) / CMU SHRINKS (control jt)</td></tr>
+</table>
+
+<h3>Fireplace &amp; chimney (R1001 / R1003)</h3>
+<table>
+<tr><td>Firebox walls / depth</td><td class="v">10" solid or 8" w/ firebrick / 20" min</td></tr>
+<tr><td>Hearth / extension thickness</td><td class="v">4" / 2" (3/8" if raised ≥8")</td></tr>
+<tr><td>Clearance to combustibles</td><td class="v">2" front &amp; sides, 4" back</td></tr>
+<tr><td>Chimney termination — "3-2-10"</td><td class="v">3 ft above roof penetration, 2 ft above anything within 10 ft</td></tr>
+<tr><td>Flue ratio</td><td class="v">round 1/12 · sq/rect &lt;2:1 1/10 · rect ≥2:1 1/8</td></tr>
+<tr><td>Chimney clearance</td><td class="v">2" interior chimney, 1" fully-exterior chimney</td></tr>
+<tr><td>Cricket trigger</td><td class="v">chimney &gt;30" parallel to ridge, not intersecting it</td></tr>
+</table>
+
+<h3>Siding &amp; stucco</h3>
+<table>
+<tr><td>General fastener penetration</td><td class="v">1-1/4" into sheathing + framing</td></tr>
+<tr><td>Fiber cement lap</td><td class="v">1-1/4"</td></tr>
+<tr><td>Stucco coats</td><td class="v">3 over lath / 2 over masonry, 48-hr moist cure</td></tr>
+<tr><td>Stucco weep screed</td><td class="v">4" above earth / 2" above paving</td></tr>
+<tr><td>WRB laps</td><td class="v">2" horizontal / 6" vertical</td></tr>
+</table>
+<div class="src">Source: corpus 08_masonry-roofing-siding.md — verified, 2026-08-17.</div>
+</section>
+
+<section id="foundation">
+<h2>🏗 Foundation, Site &amp; Concrete <span class="wt">Biggest Trade block — 32/110</span></h2>
+
+<svg viewBox="0 0 420 220" aria-label="Footing and foundation cross-section">
+  <rect x="0" y="0" width="420" height="120" fill="#fff"/>
+  <rect x="0" y="120" width="420" height="100" fill="#efe9d8"/>
+  <rect x="150" y="40" width="30" height="110" fill="#cfcae8"/>
+  <text x="185" y="70" font-size="11" fill="#71708c">foundation wall</text>
+  <rect x="130" y="150" width="70" height="20" fill="#9b6cff"/>
+  <text x="205" y="164" font-size="11" fill="#71708c">footing — 6" min thick, 2" min projection</text>
+  <line x1="165" y1="120" x2="165" y2="170" stroke="#ff4d6d" stroke-width="3" stroke-dasharray="3,3"/>
+  <text x="5" y="195" font-size="11" fill="#71708c">frost depth 42" below grade — Michigan amendment</text>
+  <line x1="165" y1="120" x2="30" y2="190" stroke="#71708c" stroke-width="1"/>
+  <rect x="180" y="55" width="30" height="8" fill="#00c2a8"/>
+  <text x="215" y="63" font-size="11" fill="#71708c">anchor bolt 1/2", 6' o.c., 7" embed, mid-third of plate</text>
+  <rect x="140" y="150" width="8" height="30" fill="#ffa800"/>
+  <text x="5" y="140" font-size="11" fill="#71708c">drain tile / gravel: 1 ft beyond footing, 6" above top</text>
+</svg>
+
+<h3>Soils (Table R401.4.1, psf)</h3>
+<table>
+<tr><td>Crystalline bedrock</td><td class="v">12,000</td></tr>
+<tr><td>Sedimentary rock</td><td class="v">4,000</td></tr>
+<tr><td>Sandy gravel / gravel</td><td class="v">3,000</td></tr>
+<tr><td>Sand / silty-clayey sand or gravel</td><td class="v">2,000</td></tr>
+<tr><td>Clay / silt family</td><td class="v">1,500</td></tr>
+</table>
+
+<h3>Footings &amp; foundation walls</h3>
+<table>
+<tr><td>Frost depth</td><td class="v">42" below grade (Michigan amendment — IRC default is 12")</td></tr>
+<tr><td>Footing thickness / projection</td><td class="v">6" min / 2" min, ≤ thickness</td></tr>
+<tr><td>Anchor bolts</td><td class="v">1/2" dia, 6' o.c., 7" embed, 2 per plate section, ≤12" from ends</td></tr>
+<tr><td>Wall height above grade</td><td class="v">4" w/ masonry veneer, 6" otherwise</td></tr>
+<tr><td>Drainage gravel</td><td class="v">1 ft beyond footing edge, 6" above top of footing</td></tr>
+<tr><td>Dampproofing vs waterproofing</td><td class="v">dampproofing = default (soil moisture); waterproofing only w/ high water table</td></tr>
+</table>
+
+<h3>Concrete (Table R402.2 — all of MI = severe weathering)</h3>
+<table>
+<tr><td>Footings, interior slabs, unexposed walls</td><td class="v">2,500 psi</td></tr>
+<tr><td>Exposed vertical (walls)</td><td class="v">3,000 psi</td></tr>
+<tr><td>Garage floor, porches, exposed steps</td><td class="v">3,500 psi</td></tr>
+<tr><td>Air entrainment</td><td class="v">5–7%</td></tr>
+<tr><td>Slump (residential)</td><td class="v">4–6"</td></tr>
+<tr><td>Cure: 7 day / 28 day</td><td class="v">[ESTIMATE] ~70% (ACI industry practice, not a code number) / full design strength at 28 days</td></tr>
+<tr><td>Slab / base / vapor retarder</td><td class="v">3.5" / 4" granular / 6-mil poly</td></tr>
+</table>
+
+<h3>Excavation &amp; trench safety</h3>
+<table>
+<tr><td>MISS DIG 811</td><td class="v">3 full working days before digging; up to $5,000 fine (MCL 460.731)</td></tr>
+<tr><td>Protective system trigger</td><td class="v">5 ft deep</td></tr>
+<tr><td>Ladder/ramp egress trigger</td><td class="v">4 ft deep, within 25 ft travel</td></tr>
+<tr><td>Spoil/equipment setback</td><td class="v">2 ft from trench edge</td></tr>
+<tr><td>PE design required</td><td class="v">≥20 ft deep</td></tr>
+<tr><td>Soil Type C</td><td class="v">cannot be benched — slope or shield only</td></tr>
+<tr><td>SESC permit trigger</td><td class="v">1 acre disturbed OR within 500 ft of lake/stream</td></tr>
+</table>
+<div class="src">Source: corpus 06_sitework-concrete-foundations.md — verified, 2026-08-17.</div>
+</section>
+
+<section id="insulation">
+<h2>🧊 Insulation &amp; Energy Code <span class="wt">~5 of 110</span></h2>
+<div class="note">Michigan spans zones 5A (southern Lower Peninsula), 6A (northern LP + eastern UP), 7 (western UP).</div>
+<table>
+<tr><th>Component</th><th>Zone 5A</th><th>Zone 6A</th><th>Zone 7</th></tr>
+<tr><td>Window U-factor max</td><td colspan="3" class="v">0.32</td></tr>
+<tr><td>Skylight U-factor max</td><td colspan="3" class="v">0.55</td></tr>
+<tr><td>Ceiling</td><td class="v">R-38</td><td class="v">R-49</td><td class="v">R-49</td></tr>
+<tr><td>Wood frame wall</td><td colspan="3" class="v">R-20 or R-13 + R-5 c.i.</td></tr>
+<tr><td>Floor</td><td class="v">R-30</td><td class="v">R-30</td><td class="v">R-38</td></tr>
+<tr><td>Basement wall</td><td class="v">R-10 c.i. / R-13</td><td class="v">R-15/R-19</td><td class="v">R-15/R-19</td></tr>
+<tr><td>Slab edge</td><td class="v">R-10, 2 ft</td><td class="v">R-10, 4 ft</td><td class="v">R-10, 4 ft</td></tr>
+</table>
+<div class="trap"><b>Trap:</b> Zone 5A ceiling is <b>R-38</b>, not R-49 (that's the base IECC/Zone 6-7 number).</div>
+<table>
+<tr><td>Air leakage</td><td class="v">max 4 ACH50</td><td>MI amendment — model code is 3 ACH50</td></tr>
+<tr><td>Whole-house mechanical ventilation</td><td class="v">required when tested &lt;5 ACH50</td><td>MI's 4 ACH50 cap makes this always true</td></tr>
+<tr><td>Kitchen exhaust</td><td class="v">100 cfm intermittent / 25 continuous</td><td></td></tr>
+<tr><td>Bath exhaust</td><td class="v">50 cfm intermittent / 20 continuous</td><td></td></tr>
+<tr><td>Vapor retarder</td><td class="v">Class I/II on interior (warm-in-winter) side, zones 5–7</td><td></td></tr>
+</table>
+<div class="src">Source: corpus 09_envelope-interior.md, Table N1102.1.1 — verified, 2026-08-17.</div>
+</section>
+
+<section id="specialties">
+<h2>🔩 Interior Finishes &amp; Specialties <span class="wt">~16 of 110</span></h2>
+<h3>Drywall (Table R702.3.5)</h3>
+<table>
+<tr><td>Fastener spacing, no adhesive</td><td class="v">ceiling nails 7" / screws 12" · wall nails 8" / screws 16"</td></tr>
+<tr><td>Screw penetration into framing</td><td class="v">5/8" min</td></tr>
+<tr><td>Thickness</td><td class="v">1/2" @16"o.c.; 5/8" (or sag-resistant) @24"o.c. ceilings</td></tr>
+<tr><td>Tub/shower wall surface</td><td class="v">nonabsorbent to 6 ft above floor</td></tr>
+</table>
+<h3>Garage separation (Table R302.6)</h3>
+<table>
+<tr><td>Garage-to-house walls</td><td class="v">1/2" gypsum — every wall, always</td></tr>
+<tr><td>Garage ceiling under habitable space</td><td class="v">5/8" Type X</td></tr>
+</table>
+<div class="trap"><b>Trap:</b> this is a <b>separation</b> requirement, not a fire-rated assembly — "1-hour wall required" is wrong.</div>
+<h3>Other must-knows</h3>
+<table>
+<tr><td>Attic access</td><td class="v">trigger: &gt;30 sf &amp; ≥30" height; opening 22"×30"</td></tr>
+<tr><td>Smoke alarms</td><td class="v">every sleeping room + outside each sleeping area + every story, interconnected</td></tr>
+<tr><td>CO alarms</td><td class="v">outside each sleeping area if fuel-burning appliance or attached garage</td></tr>
+<tr><td>Radon action level</td><td class="v">4.0 pCi/L (EPA)</td></tr>
+</table>
+<div class="src">Source: corpus 09_envelope-interior.md — verified, 2026-08-17.</div>
+</section>
+
+<section id="math">
+<h2>📐 Conversions &amp; Takeoff Math <span class="wt">Plans/Estimating 14/110</span></h2>
+
+<h3>Board feet</h3>
+<div class="formula">BF = (Thickness" &times; Width" &times; Length') &divide; 12</div>
+<div class="worked">2×6 × 10' → (2×6×10)/12 = <b>10 BF</b><br>2×4 × 8' → 64/12 = <b>5.33 BF</b><br>40 pcs of 2×10×12' → 20 BF each × 40 = <b>800 BF</b> → at $600/MBF = 0.8 × 600 = <b>$480</b></div>
+
+<h3>Concrete</h3>
+<div class="formula">CY = (Length' &times; Width' &times; Thickness') &divide; 27</div>
+<div class="worked">Slab 20'×30'×4" → 20×30×0.333 = 200 cf ÷27 = <b>7.4 CY</b> → order ~8 CY (5–10% waste)<br>Footing 100 LF × 16"w × 8"t → 100×1.333×0.667 = 88.9 cf ÷27 = <b>3.3 CY</b></div>
+
+<h3>Other quantity rules</h3>
+<table>
+<tr><td>Roofing square</td><td class="v">100 sf; standard 3-tab = 3 bundles/square; +10–15% hips/valleys</td></tr>
+<tr><td>Drywall / plywood sheet</td><td class="v">4×8 = 32 sf (4×12 = 48 sf)</td></tr>
+<tr><td>Brick per sf of wall</td><td class="v">6.75 (running bond, 3/8" joints)</td></tr>
+<tr><td>8×8×16 CMU per sf</td><td class="v">1.125</td></tr>
+<tr><td>Studs @16" o.c.</td><td class="v">≈ 1 stud per lineal ft of wall (fast rule)</td></tr>
+<tr><td>Studs @24" o.c.</td><td class="v">(length × 0.5) + 1</td></tr>
+<tr><td>Joists @16" o.c., 24' run</td><td class="v">(24×0.75)+1 = 19 joists</td></tr>
+</table>
+
+<h3>Excavation swell / shrink</h3>
+<div class="note">Bank (in-place) → loose (excavated) volume <b>swells</b>. Loose → compacted volume <b>shrinks</b> below bank volume.</div>
+<div class="worked">[ESTIMATE] Common-earth swell factor, industry rule of thumb (exam gives you the factor, don't memorize one number): roughly 25% → 100 bank CY ≈ <b>125 loose CY</b> to haul.<br>Example at a 10% shrink factor: need 100 compacted CY → excavate ≈100÷0.90 = <b>111 bank CY</b>.</div>
+
+<h3>Grade, slope &amp; stairs</h3>
+<div class="formula">% grade = (rise &divide; run) &times; 100</div>
+<div class="worked">2' fall over 100' = <b>2% grade</b>. Foundation drainage code min: 6" fall in first 10' = 5%. 1/4" per ft ≈ 2% (standard flatwork slope).</div>
+<div class="formula">Risers = ROUND UP(total rise &divide; 8.25") &nbsp;&middot;&nbsp; Treads = risers &minus; 1</div>
+<div class="worked">Total rise 108" → 108÷8.25 = 13.09 → round UP = <b>14 risers</b>; actual riser = 108÷14 = <b>7.71"</b>; treads = <b>13</b>; total run = 13×9" = 117" min.</div>
+
+<h3>Area / volume</h3>
+<table>
+<tr><td>Triangle</td><td class="v">(Base × Height) ÷ 2</td></tr>
+<tr><td>Circle area / circumference</td><td class="v">&pi;r&sup2; / &pi;D</td></tr>
+<tr><td>Trapezoid</td><td class="v">(a + b)/2 × height</td></tr>
+<tr><td>Cylinder (pier) volume</td><td class="v">&pi;r&sup2; × height ÷ 27 = CY</td></tr>
+</table>
+
+<h3>Plan scales</h3>
+<table>
+<tr><td>Floor plans / elevations / foundation</td><td class="v">1/4" = 1'-0"</td></tr>
+<tr><td>Site / plot plans</td><td class="v">1" = 20' or 30' (engineer's scale)</td></tr>
+<tr><td>Detail drawings</td><td class="v">3/4" to 3" = 1'-0"</td></tr>
+</table>
+<div class="trap"><b>Rule:</b> written dimensions always beat scaled dimensions. Never scale a drawing when a figure is given — specs govern quality over drawings when they conflict, but either way, ask the architect/designer, don't guess.</div>
+<div class="src">Source: corpus 10_plans-math-trades.md — verified, 2026-08-17.</div>
+</section>
+
+<section id="permits">
+<h2>📋 Permits, Trade Boundaries &amp; Timelines <span class="wt">B&amp;L / Regulatory</span></h2>
+<h3>Permit timelines (Act 230 of 1972)</h3>
+<table>
+<tr><td>AHJ issues/denies permit</td><td class="v">10 business days (15 if unusually complicated)</td></tr>
+<tr><td>Permit expires if unstarted/abandoned</td><td class="v">180 days</td></tr>
+<tr><td>Certificate of Occupancy</td><td class="v">5 business days after complete application</td></tr>
+<tr><td>Sealed plans not required</td><td class="v">1–2 family dwellings &lt;3,500 sf</td></tr>
+<tr><td>Unlicensed-work fine (MCL 125.1523a)</td><td class="v">$100–$500</td></tr>
+</table>
+<h3>Permit-exempt work (R105.2)</h3>
+<table>
+<tr><td>Detached accessory structure</td><td class="v">≤200 sf</td></tr>
+<tr><td>Fence</td><td class="v">≤7 ft</td></tr>
+<tr><td>Retaining wall</td><td class="v">≤4 ft (footing to top)</td></tr>
+<tr><td>Deck</td><td class="v">≤200 sf AND ≤30" above grade, not attached to the required exit door</td></tr>
+<tr><td>Window awning</td><td class="v">projects ≤54"</td></tr>
+</table>
+<h3>Trade licensing (STRA, PA 407 of 2016)</h3>
+<table>
+<tr><td>Plumbing</td><td class="v">journeyman 6,000 hrs / master +4,000 hrs; contractor needs a master plumber</td></tr>
+<tr><td>Electrical</td><td class="v">journeyman 8,000 hrs / master 12,000 hrs; contractor needs a master electrician</td></tr>
+<tr><td>Mechanical</td><td class="v">NO individual license in Michigan — entity license + Qualifying Officer only</td></tr>
+</table>
+<div class="trap"><b>Trap:</b> the RB license covers general construction and coordination — <b>never</b> plumbing, electrical, or mechanical work itself. Homeowner exemption applies only to a <b>primary residence</b>, never a rental.</div>
+<h3>Inspection sequence</h3>
+<div class="note">Footing/foundation (before pour) → waterproofing/drain tile (before backfill) → rough framing → rough electrical/plumbing/mechanical (before closing walls) → insulation (before drywall) → drywall → finals (all 4 trades) → C of O.</div>
+<div class="src">Source: corpus 10_plans-math-trades.md &amp; 01_licensing-law.md — verified, 2026-08-17.</div>
+</section>
+
+<section id="traps">
+<h2>⚠️ Michigan vs IRC — the trap table <span class="wt">cross-domain</span></h2>
+<div class="note">Every one of these has baited a real question in the corpus's trap analysis. Michigan amendment wins every time on this exam.</div>
+<table>
+<tr><th>Topic</th><th>Michigan (correct)</th><th>Trap (IRC/model default)</th></tr>
+<tr><td>Frost depth</td><td class="v">42" below grade</td><td>12" / varies by local frost line</td></tr>
+<tr><td>Stair riser / tread</td><td class="v">8-1/4" max / 9" min</td><td>7-3/4" / 10"</td></tr>
+<tr><td>Joist bridging trigger</td><td class="v">&gt; nominal 2x12, ≤8 ft</td><td>2x10</td></tr>
+<tr><td>Air leakage</td><td class="v">4 ACH50</td><td>3.0 ACH50</td></tr>
+<tr><td>Zone 5A ceiling R-value</td><td class="v">R-38</td><td>R-49</td></tr>
+<tr><td>Window U-factor</td><td class="v">0.32</td><td>0.30 (2021 IECC, not in force)</td></tr>
+<tr><td>Code edition in force</td><td class="v">2015 MRC</td><td>2021 IRC (court-stayed July 2025)</td></tr>
+<tr><td>Accessory structure permit exempt</td><td class="v">200 sf</td><td>120 sf (old code)</td></tr>
+<tr><td>Fence permit exempt</td><td class="v">7 ft</td><td>6 ft</td></tr>
+<tr><td>Permit decision timeline</td><td class="v">10 business days</td><td>30 days</td></tr>
+<tr><td>C of O timeline</td><td class="v">5 business days</td><td>10 days</td></tr>
+<tr><td>Anchor bolt spacing</td><td class="v">6' o.c. (MI is seismic SDC A/B)</td><td>4' o.c. (that's a seismic SDC C/D rule)</td></tr>
+<tr><td>Garage ceiling vs wall rating</td><td class="v">walls 1/2" gyp / ceiling 5/8" Type X</td><td>"1-hour wall required" everywhere</td></tr>
+<tr><td>Grade-floor egress area</td><td class="v">5.0 sq ft</td><td>5.7 sq ft (non-grade-floor number)</td></tr>
+<tr><td>Mechanical trade license</td><td class="v">entity + Qualifying Officer, no individual license</td><td>"master mechanical license" (doesn't exist in MI)</td></tr>
+<tr><td>MISS DIG notice</td><td class="v">3 full working days</td><td>3 calendar days / 72 hours</td></tr>
+<tr><td>Garage floor concrete</td><td class="v">3,500 psi</td><td>2,500 or 3,000 psi</td></tr>
+</table>
+</section>
+
+</main>
+<footer>Built from Jacob's verified MI Residential Builder exam corpus (2015 MRC + MCL 339 Art 24), primary sources re-checked 2026-08-17. Flag anything that looks off — codes get re-filed.</footer>
+</body>
+</html>
